@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Developer | Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ================= VARIABLES & THEME ================= */
+        :root {
+            --bg: #0F172A;
+            --text: #F8FAFC;
+            --text-muted: #94A3B8;
+            --primary: #7C3AED;
+            --secondary: #22D3EE;
+            --accent: #F472B6;
+            --surface: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --glow: rgba(124, 58, 237, 0.5);
+            --nav-bg: rgba(15, 23, 42, 0.8);
+        }
+
+        body.light-mode {
+            --bg: #F8FAFC;
+            --text: #0F172A;
+            --text-muted: #475569;
+            --surface: rgba(0, 0, 0, 0.03);
+            --border: rgba(0, 0, 0, 0.08);
+            --glow: rgba(124, 58, 237, 0.3);
+            --nav-bg: rgba(248, 250, 252, 0.8);
+        }
+
+        /* ================= RESET & BASE ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom Cursor */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ================= ADVANCED UI ================= */
+        /* Custom Cursor */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9998;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            width: 0%;
+            z-index: 10000;
+            transition: width 0.1s;
+        }
+
+        /* Page Loader */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100000;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--surface);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Typography Utilities */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px var(--glow);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 6px 25px var(--glow);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        /* ================= LAYOUT ================= */
+        section {
+            padding: 100px 10%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links li a:hover {
+            color: var(--primary);
+        }
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        .theme-toggle:hover {
+            transform: rotate(30deg) scale(1.1);
+            color: var(--secondary);
+        }
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        .hero-content {
+            flex: 1;
+            z-index: 10;
+        }
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            height: 30px;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        /* 3D Canvas Container */
+        #webgl-container {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none; /* Let clicks pass through if needed */
+        }
+        /* Mobile background 3D override */
+        @media (max-width: 968px) {
+            #webgl-container {
+                width: 100vw;
+                opacity: 0.3;
+            }
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            animation: bounce 2s infinite;
+        }
+        .scroll-down i { font-size: 1.2rem; }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--surface), var(--border));
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            color: var(--primary);
+            box-shadow: 0 0 40px rgba(124, 58, 237, 0.1);
+        }
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.05));
+        }
+        .about-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        .stat-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Tech Stack Section */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .tech-category h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            text-align: center;
+        }
+        .tech-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .tech-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--glow);
+            transform: translateY(-3px);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+        .project-card {
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background: var(--border);
+            overflow: hidden;
+            position: relative;
+        }
+        .project-img i {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+        .project-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .project-desc {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .project-tech span {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            background: rgba(34, 211, 238, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+        .project-links a {
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        .project-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Timeline / Experience */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--bg);
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            z-index: 10;
+            box-shadow: 0 0 10px var(--glow);
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+        .timeline-content {
+            padding: 1.5rem;
+        }
+        .timeline-date {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            text-align: center;
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: transform 0.3s, color 0.3s;
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            color: var(--secondary);
+        }
+        .service-card h3 {
+            margin-bottom: 1rem;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--surface);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .input-group {
+            position: relative;
+        }
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .input-group textarea {
+            height: 150px;
+            resize: none;
+        }
+        .input-group input:focus, .input-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(124, 58, 237, 0.2);
+        }
+        .input-group label {
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label,
+        .input-group textarea:focus ~ label,
+        .input-group textarea:valid ~ label {
+            top: -0.5rem;
+            left: 0.8rem;
+            font-size: 0.8rem;
+            background: var(--bg);
+            padding: 0 0.2rem;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 10%;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg);
+        }
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+        .social-icons a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+        .back-to-top {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: none;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .back-to-top:hover {
+            background: var(--secondary);
+            color: #000;
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+        @media (max-width: 1024px) {
+            section { padding: 80px 5%; }
+            header { padding: 20px 5%; }
+            .hero-title { font-size: 3rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 0; }
+            .timeline-item:nth-child(even) { left: 0; }
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot { left: 21px; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--bg);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.4s ease;
+            }
+            .nav-links.active { left: 0; }
+            .hero-title { font-size: 2.5rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            footer { flex-direction: column; gap: 1rem; text-align: center; }
+            
+            /* Disable custom cursor on mobile for better UX */
+            * { cursor: auto !important; }
+            .cursor-dot, .cursor-outline { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Advanced UI: Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Advanced UI: Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- Advanced UI: Scroll Progress -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Header / Navbar -->
+    <header id="header">
+        <a href="#" class="logo text-gradient">&lt;EliteDev /&gt;</a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#tech">Stack</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+        <button class="menu-btn" id="menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- 3D Background Container -->
+        <div id="webgl-container"></div>
+        
+        <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+            <h3>Hello, I am</h3>
+            <h1 class="hero-title">Alex <span class="text-gradient">Carter</span></h1>
+            <div class="hero-subtitle">
+                <span id="typed-text"></span>
+            </div>
+            <p style="color: var(--text-muted); max-width: 500px; margin-bottom: 2rem; line-height: 1.6;">
+                Building scalable, aesthetic, and premium digital experiences using modern web technologies and 3D interactions.
+            </p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+        </div>
+        
+        <div class="scroll-down">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title text-gradient" data-aos="fade-up">About Me</h2>
+        <div class="about-grid">
+            <div class="about-image" data-aos="fade-right">
+                <!-- Placeholder for Dev Photo / Abstract Tech Icon -->
+                <i class="fas fa-code"></i>
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Architecting the Web</h3>
+                <p>
+                    I am a passionate Full Stack Developer focused on creating visually stunning, highly interactive, and optimized web applications. My coding philosophy revolves around writing clean, maintainable code while pushing the boundaries of modern UI/UX design.
+                </p>
+                <p>
+                    With deep expertise in both frontend aesthetics and backend architecture, I bridge the gap between design and complex technical implementation.
+                </p>
+                
+                <div class="stats-grid">
+                    <div class="glass-card stat-card">
+                        <div class="stat-number" data-target="45">0</div>
+                        <div class="stat-text">Projects Completed</div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-number" data-target="20">0</div>
+                        <div class="stat-text">Technologies Learnt</div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-number" data-target="5">0</div>
+                        <div class="stat-text">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech">
+        <h2 class="section-title text-gradient" data-aos="fade-up">Tech Stack</h2>
+        <div class="tech-grid">
+            <!-- Frontend -->
+            <div class="glass-card tech-category" data-aos="fade-up" data-aos-delay="100">
+                <h3><i class="fas fa-desktop"></i> Frontend</h3>
+                <div class="tech-items">
+                    <div class="tech-item"><i class="fab fa-html5" style="color:#E34F26;"></i> HTML5</div>
+                    <div class="tech-item"><i class="fab fa-css3-alt" style="color:#1572B6;"></i> CSS3</div>
+                    <div class="tech-item"><i class="fab fa-js" style="color:#F7DF1E;"></i> JavaScript</div>
+                    <div class="tech-item"><i class="fab fa-react" style="color:#61DAFB;"></i> React.js</div>
+                    <div class="tech-item"><i class="fas fa-cube" style="color:#fff;"></i> Three.js</div>
+                </div>
+            </div>
+
+            <!-- Backend -->
+            <div class="glass-card tech-category" data-aos="fade-up" data-aos-delay="200">
+                <h3><i class="fas fa-server"></i> Backend</h3>
+                <div class="tech-items">
+                    <div class="tech-item"><i class="fab fa-node-js" style="color:#339933;"></i> Node.js</div>
+                    <div class="tech-item"><i class="fas fa-exchange-alt" style="color:#fff;"></i> Express.js</div>
+                    <div class="tech-item"><i class="fab fa-python" style="color:#3776AB;"></i> Python</div>
+                    <div class="tech-item"><i class="fas fa-network-wired" style="color:#FF4B4B;"></i> REST APIs</div>
+                </div>
+            </div>
+
+            <!-- Database & Tools -->
+            <div class="glass-card tech-category" data-aos="fade-up" data-aos-delay="300">
+                <h3><i class="fas fa-database"></i> DB & Tools</h3>
+                <div class="tech-items">
+                    <div class="tech-item"><i class="fas fa-leaf" style="color:#47A248;"></i> MongoDB</div>
+                    <div class="tech-item"><i class="fas fa-database" style="color:#4479A1;"></i> MySQL</div>
+                    <div class="tech-item"><i class="fas fa-fire" style="color:#FFCA28;"></i> Firebase</div>
+                    <div class="tech-item"><i class="fab fa-git-alt" style="color:#F05032;"></i> Git</div>
+                    <div class="tech-item"><i class="fab fa-github" style="color:#fff;"></i> GitHub</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title text-gradient" data-aos="fade-up">Featured Projects</h2>
+        <div class="projects-grid">
+            
+            <!-- Project 1 -->
+            <div class="glass-card project-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="project-img">
+                    <i class="fas fa-chart-line"></i>
+                    <!-- Add your image here: <img src="project1.jpg" alt="Project"> -->
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Fintech Dashboard</h3>
+                    <div class="project-tech">
+                        <span>React</span> <span>Node.js</span> <span>MongoDB</span>
+                    </div>
+                    <p class="project-desc">A highly scalable fintech dashboard featuring real-time data visualization, secure authentication, and a modern glassmorphism UI.</p>
+                    <div class="project-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="glass-card project-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="project-img">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">E-Commerce 3D</h3>
+                    <div class="project-tech">
+                        <span>Three.js</span> <span>Next.js</span> <span>Stripe</span>
+                    </div>
+                    <p class="project-desc">A futuristic e-commerce platform allowing users to view products in fully interactive 3D before purchasing.</p>
+                    <div class="project-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="glass-card project-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="project-img">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">AI Content Generator</h3>
+                    <div class="project-tech">
+                        <span>Python</span> <span>React</span> <span>OpenAI API</span>
+                    </div>
+                    <p class="project-desc">A SaaS application that leverages AI to generate high-quality blog posts, marketing copy, and imagery on demand.</p>
+                    <div class="project-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience">
+        <h2 class="section-title text-gradient" data-aos="fade-up">Experience & Education</h2>
+        <div class="timeline">
+            
+            <div class="timeline-item" data-aos="fade-up">
+                <div class="timeline-dot"></div>
+                <div class="glass-card timeline-content">
+                    <span class="timeline-date">2022 - Present</span>
+                    <h3>Senior Full Stack Developer</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">TechNova Solutions</p>
+                    <p style="margin-top: 10px; font-size: 0.95rem;">Leading a team to build scalable microservices and dynamic React frontends. Implemented 3D data visualization tools.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-up">
+                <div class="timeline-dot"></div>
+                <div class="glass-card timeline-content">
+                    <span class="timeline-date">2020 - 2022</span>
+                    <h3>Freelance Web Developer</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">Self-Employed</p>
+                    <p style="margin-top: 10px; font-size: 0.95rem;">Designed and deployed high-performance modern websites for over 30 international clients focusing on UI/UX.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-up">
+                <div class="timeline-dot"></div>
+                <div class="glass-card timeline-content">
+                    <span class="timeline-date">2016 - 2020</span>
+                    <h3>B.S. in Computer Science</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">University of Technology</p>
+                    <p style="margin-top: 10px; font-size: 0.95rem;">Graduated with Honors. Specialized in software engineering, database architecture, and computer graphics.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title text-gradient" data-aos="fade-up">What I Do</h2>
+        <div class="services-grid">
+            <div class="glass-card service-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-laptop-code service-icon"></i>
+                <h3>Web Development</h3>
+                <p>Creating responsive, lightning-fast, and accessible websites using modern frameworks.</p>
+            </div>
+            <div class="glass-card service-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-layer-group service-icon"></i>
+                <h3>Full Stack Integration</h3>
+                <p>Seamlessly connecting beautiful frontends with robust, secure, and scalable backend databases.</p>
+            </div>
+            <div class="glass-card service-card" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-plug service-icon"></i>
+                <h3>API Development</h3>
+                <p>Building and consuming RESTful and GraphQL APIs to power complex web applications.</p>
+            </div>
+            <div class="glass-card service-card" data-aos="zoom-in" data-aos-delay="400">
+                <i class="fas fa-pen-nib service-icon"></i>
+                <h3>UI/UX Design</h3>
+                <p>Designing modern, intuitive, and aesthetic user interfaces that provide exceptional user experiences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title text-gradient" data-aos="fade-up">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info" data-aos="fade-right">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Let's build something amazing together.</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Feel free to reach out for freelance projects, collaborations, or just to say hello!</p>
+                
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4 style="font-size: 1.1rem;">Email</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">hello@elitedev.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h4 style="font-size: 1.1rem;">Location</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">San Francisco, CA</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card" data-aos="fade-left">
+                <form class="contact-form" onsubmit="event.preventDefault();">
+                    <div class="input-group">
+                        <input type="text" id="name" required>
+                        <label for="name">Your Name</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" required>
+                        <label for="email">Your Email</label>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="message" required></textarea>
+                        <label for="message">Your Message</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo logo text-gradient">&lt;EliteDev /&gt;</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2024 Alex Carter. All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <a href="#home" class="back-to-top">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Typed.js for typing effect -->
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <!-- Three.js for 3D elements -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // --- 1. Page Loader ---
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.visibility = 'hidden';
+            }, 500);
+        });
+
+        // --- 2. Custom Cursor ---
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+        
+        // Only run custom cursor on non-touch devices
+        if (window.matchMedia("(pointer: fine)").matches) {
+            window.addEventListener('mousemove', (e) => {
+                const posX = e.clientX;
+                const posY = e.clientY;
+
+                cursorDot.style.transform = `translate(${posX}px, ${posY}px)`;
+                
+                // Add slight delay to outline for smooth effect
+                cursorOutline.animate({
+                    transform: `translate(${posX}px, ${posY}px)`
+                }, { duration: 500, fill: "forwards" });
+            });
+
+            // Hover effects for clickable elements
+            const clickables = document.querySelectorAll('a, button, input, textarea');
+            clickables.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorOutline.style.width = '60px';
+                    cursorOutline.style.height = '60px';
+                    cursorOutline.style.backgroundColor = 'rgba(124, 58, 237, 0.1)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorOutline.style.width = '40px';
+                    cursorOutline.style.height = '40px';
+                    cursorOutline.style.backgroundColor = 'transparent';
+                });
+            });
+        }
+
+        // --- 3. Scroll Progress Bar & Sticky Header ---
+        const progressBar = document.getElementById('scroll-progress');
+        const header = document.getElementById('header');
+
+        window.addEventListener('scroll', () => {
+            // Progress Bar
+            let scrollTop = window.scrollY;
+            let docHeight = document.body.scrollHeight - window.innerHeight;
+            let scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = scrollPercent + '%';
+
+            // Sticky Header Glass effect
+            if (scrollTop > 50) {
+                header.style.padding = '15px 10%';
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.padding = '20px 10%';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // --- 4. Mobile Menu Toggle ---
+        const menuBtn = document.getElementById('menu-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+        
+        // Close menu when link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+            });
+        });
+
+        // --- 5. Light / Dark Mode Toggle ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const icon = themeToggle.querySelector('i');
+            if (body.classList.contains('light-mode')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // --- 6. Typed.js Initialization ---
+        new Typed('#typed-text', {
+            strings: ['Full Stack Developer', 'UI/UX Enthusiast', '3D Web Creator'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 2000,
+            loop: true
+        });
+
+        // --- 7. AOS (Animate On Scroll) Initialization ---
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: 'ease-in-out'
+        });
+
+        // --- 8. Animated Counters ---
+        const counters = document.querySelectorAll('.stat-number');
+        const observerOptions = { threshold: 0.5 };
+        
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = +entry.target.getAttribute('data-target');
+                    let count = 0;
+                    const updateCount = () => {
+                        const increment = target / 50; // Speed of animation
+                        if (count < target) {
+                            count += increment;
+                            entry.target.innerText = Math.ceil(count) + '+';
+                            setTimeout(updateCount, 30);
+                        } else {
+                            entry.target.innerText = target + '+';
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        counters.forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // --- 9. Three.js Interactive 3D Background / Hero Element ---
+        // We use geometric primitives to create an aesthetic, tech-themed floating cluster
+        // that loads instantly offline without needing external GLTF files.
+        const initThreeJS = () => {
+            const container = document.getElementById('webgl-container');
+            const scene = new THREE.Scene();
+            
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Create Floating Geometries (Abstract Laptop/Tech representation)
+            const group = new THREE.Group();
+            scene.add(group);
+
+            // Core Object (Icosahedron)
+            const coreGeometry = new THREE.IcosahedronGeometry(1.2, 1);
+            const coreMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x7C3AED, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.5
+            });
+            const coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
+            group.add(coreMesh);
+
+            // Floating Rings (Torus)
+            const ringGeo = new THREE.TorusGeometry(2, 0.05, 16, 100);
+            const ringMat = new THREE.MeshStandardMaterial({ color: 0x22D3EE });
+            const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+            ringMesh.rotation.x = Math.PI / 2;
+            group.add(ringMesh);
+
+            const ringGeo2 = new THREE.TorusGeometry(2.5, 0.02, 16, 100);
+            const ringMat2 = new THREE.MeshStandardMaterial({ color: 0xF472B6 });
+            const ringMesh2 = new THREE.Mesh(ringGeo2, ringMat2);
+            ringMesh2.rotation.y = Math.PI / 3;
+            group.add(ringMesh2);
+
+            // Floating Particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 200;
+            const posArray = new Float32Array(particlesCount * 3);
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0x22D3EE
+            });
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            
+            const pointLight = new THREE.PointLight(0x7C3AED, 2);
+            pointLight.position.set(2, 3, 4);
+            scene.add(pointLight);
+
+            // Mouse Parallax Effect variables
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - windowHalfX);
+                mouseY = (event.clientY - windowHalfY);
+            });
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            // Animation Loop
+            const clock = new THREE.Clock();
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                // Smooth Parallax movement
+                targetX = mouseX * 0.001;
+                targetY = mouseY * 0.001;
+                
+                group.rotation.y += 0.05 * (targetX - group.rotation.y);
+                group.rotation.x += 0.05 * (targetY - group.rotation.x);
+
+                // Auto rotate floating elements
+                coreMesh.rotation.y += 0.005;
+                coreMesh.rotation.z += 0.002;
+                
+                ringMesh.rotation.z -= 0.005;
+                ringMesh2.rotation.x += 0.005;
+
+                // Move particles slowly
+                particlesMesh.rotation.y = -elapsedTime * 0.05;
+
+                // Float the whole group up and down
+                group.position.y = Math.sin(elapsedTime * 0.5) * 0.2;
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+        };
+
+        // Initialize 3D Scene
+        initThreeJS();
+
+    </script>
+</body>
+</html>
